@@ -8,7 +8,7 @@
   --line: #293044;
   --focus: #f4d68c;
   --page: 54rem;
-  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -25,6 +25,10 @@ body {
 
 :lang(ko) {
   word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:lang(ja) {
+  line-break: strict;
   overflow-wrap: break-word;
 }
 
@@ -346,9 +350,11 @@ footer {
 }
 footer a { color: var(--muted); }
 
-.en { display: none; }
-body.english .ko { display: none; }
-body.english .en { display: revert; }
+.ko, .en, .ja { display: none; }
+body:not([data-lang]) .ko,
+body[data-lang="ko"] .ko { display: revert; }
+body[data-lang="en"] .en { display: revert; }
+body[data-lang="ja"] .ja { display: revert; }
 
 @media (max-width: 720px) {
   .wrap { width: min(calc(100% - 2rem), var(--page)); }
