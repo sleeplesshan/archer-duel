@@ -12,14 +12,14 @@
   <link rel="alternate" hreflang="ja" href="https://sleeplesshan.github.io/archer-duel/privacy/ja/">
   <link rel="alternate" hreflang="x-default" href="https://sleeplesshan.github.io/archer-duel/privacy/en/">
   <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
-  <title>Archer Duel Android | Privacy Policy</title>
+  <title>Archer Duel | Privacy Policy</title>
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body>
 <a class="skip" href="#policy">Skip to policy</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../../">
+    <a class="brand" href="../../#home-en">
       <img class="icon" src="../../assets/app-icon-192.png" width="192" height="192" alt="">
       <span>Archer Duel</span>
     </a>
@@ -33,7 +33,7 @@
 
 <main class="wrap policy-main">
   <aside class="policy-summary">
-    <p>Archer Duel Android (<code>com.sleeplesshan.archerduel</code>, version 1.0.0) is an offline-playable castle archery game with no developer account, login, or game-save server. There is no in-app age check; the app does not ask for, read, or store an age. Its Google Play target audience is ages 13 and over. The app supports optional full-screen rewarded ads through Google AdMob (with no banner or interstitial ads). Testing builds may use Google test ads before live AdMob ad units are enabled for public release. The maximum ad content rating is T, and TFCD, TFUA, and age-restricted treatment flags are not set. Google User Messaging Platform (UMP) decides whether a consent message is required (including EEA/UK and US state messages), and ads are requested only when UMP allows it. Rewards are granted only after an ad is watched to completion and closed.</p>
+    <p>Archer Duel (Android &amp; iOS/iPadOS, <code>com.sleeplesshan.archerduel</code>, version 1.0.0) is an offline-playable castle archery game with no developer account, login, or game-save server. There is no in-app age check; the app does not ask for, read, or store an age. Its target audience is ages 13 and over. The app supports optional full-screen rewarded ads through Google AdMob (with no banner or interstitial ads). Testing builds (Google Play testing tracks and Apple TestFlight) may use Google test ads before live AdMob ad units are enabled for public release. The maximum ad content rating is T, and TFCD, TFUA, and age-restricted treatment flags are not set. Google User Messaging Platform (UMP) decides whether a consent message is required (including EEA/UK/Switzerland and applicable US state messages), and ads are requested only when UMP allows it. On iOS/iPadOS, the app makes no external network calls and does not prompt for App Tracking Transparency (ATT) at cold start; ATT is requested once only when you choose to watch an optional rewarded ad and UMP permits ad requests (declining ATT still allows normal gameplay and rewarded ads). Rewards are granted only after an ad is watched to completion and closed.</p>
   </aside>
 
   <details class="policy-toc">
@@ -55,49 +55,61 @@
   </details>
 
   <article id="policy" class="policy-doc">
-    <h1 id="s0">Archer Duel Android Privacy Policy</h1>
-    <p><strong>Effective: December 30, 2026 (from publication)</strong></p>
+    <h1 id="s0">Archer Duel Privacy Policy (Android &amp; iOS)</h1>
+    <p><strong>Effective: January 1, 2027 (from publication)</strong></p>
     <ul>
-      <li>App: Archer Duel Android (<code>com.sleeplesshan.archerduel</code>)</li>
-      <li>Applies to: Google Play builds (testing tracks and production release), version 1.0.0</li>
+      <li>App: Archer Duel (<code>com.sleeplesshan.archerduel</code>)</li>
+      <li>Applies to: Android (Google Play testing tracks and production release) and iOS / iPadOS 18.4+ (TestFlight and App Store release), version 1.0.0</li>
       <li>Operator: Hanmin Kim, an individual developer based in South Korea</li>
       <li>Privacy contact: <a href="mailto:sleeplesshan@muse.ai">sleeplesshan@muse.ai</a></li>
     </ul>
 
     <h2 id="s1">1. Scope</h2>
-    <p>This policy explains on-device game saves, advertising and consent SDKs, and support inquiries for the Archer Duel Android app provided by Hanmin Kim. There is no in-app age check; the app does not ask for, read, or store an age. The app does not set a child-directed flag (TFCD), an under-age-of-consent flag (TFUA), or an age-restricted treatment, and does not force non-personalized ads as the only mode. The maximum ad content rating is T. Archer Duel is not directed to children under 13; its Google Play target audience is ages 13 and over.</p>
+    <p>This policy explains on-device game saves, advertising and consent SDKs, iOS App Tracking Transparency (ATT), and support inquiries for the Archer Duel Android and iOS/iPadOS apps provided by Hanmin Kim. There is no in-app age check; the app does not ask for, read, or store an age. The app does not set a child-directed flag (TFCD), an under-age-of-consent flag (TFUA), or an age-restricted treatment, and does not force non-personalized ads as the only mode. The maximum ad content rating is T. Archer Duel is not directed to children under 13; its target audience is ages 13 and over.</p>
     <p>Visits to the support website and support email handling are described separately in the <a href="../../#privacy-en">website and inquiry privacy notice</a>.</p>
 
     <h2 id="s2">2. On-device game saves</h2>
-    <p>To preserve gameplay progress and preferences, the app stores the following data solely in app-private local storage on your device (Android WebView <code>localStorage</code>):</p>
+    <p>To preserve gameplay progress and preferences, the app stores the following data solely in app-private local storage on your device (Android WebView <code>localStorage</code> or iOS app-private <code>WKWebView</code> storage via <code>WKWebsiteDataStore.default()</code> under the fixed local origin <code>archer://local/index.html</code>):</p>
     <ul>
-      <li>Best wave record (<code>archery_best_wave</code>) and current run coins (<code>archery_coins</code>)</li>
-      <li>In-run upgrades and owned gear/arrows/allies (<code>archery_up_*</code>, <code>archery_own_*</code>)</li>
-      <li>Rebirth progress, unlocked relics, and archer skins (<code>archery_meta_v1</code>)</li>
+      <li>Best wave record (<code>archery_best_wave</code>), current run coins (<code>archery_coins</code>), and active run resume state (<code>archery_run_v1</code>)</li>
+      <li>In-run upgrades, transcendence and elemental arrow levels, gear break/repair states, and owned gear/arrows/allies (<code>archery_up_*</code>, <code>archery_own_*</code>, <code>archery_tup_*</code>, <code>archery_el_lv_*</code>, <code>archery_gear_brk_*</code>, <code>archery_gear_rep_*</code>, <code>archery_ally_*</code>)</li>
+      <li>Rebirth progress, unlocked relics, and archer skins (<code>archery_meta_v1</code>), plus local recovery backups if a save entry cannot be parsed (<code>*_broken</code>)</li>
       <li>Audio settings: mute state and BGM/SFX volume levels (<code>archery_muted</code>, <code>archery_bgm_volume</code>, <code>archery_sfx_volume</code>, <code>archery_bgm_last</code>, <code>archery_sfx_last</code>)</li>
-      <li>Gameplay and display preferences: language choice (<code>archery_lang</code>), control button opacity (<code>archery_pad_opacity</code>), auto-bow toggle (<code>archery_auto</code>), intro hint state (<code>archery_hint_seen</code>), and WebGL rendering fallback counter (<code>archery_pen</code>)</li>
+      <li>Gameplay and display preferences: language choice (<code>archery_lang</code>), control button opacity (<code>archery_pad_opacity</code>), auto-bow toggle and stamina threshold (<code>archery_auto</code>, <code>archery_auto_min</code>), intro hint state (<code>archery_hint_seen</code>), and WebGL rendering fallback counter (<code>archery_pen</code>)</li>
     </ul>
-    <p>All game artwork, music, and sound effects are bundled inside the app. There is no developer-operated account, login, leaderboard server, or cloud save server, and the app does not upload game saves to the developer. There is no Firebase Analytics, Crashlytics, or third-party analytics/crash SDK.</p>
-    <p>Android OS backup is enabled (<code>android:allowBackup="true"</code>). Depending on your device and OS settings, Android backup or device-to-device transfer may copy local app data. This is controlled by Android and your device settings, not by a developer server.</p>
+    <p>On iOS/iPadOS, the app may also keep a zero-byte marker file (<code>Library/Application Support/ArcherDuel/privacy-options-required</code>) solely to remember whether the title-screen “Ad Privacy Settings” button should be displayed in UMP-applicable regions before any ad SDK is loaded (ephemeral WebViews never read or write this file, and it contains no personal data).</p>
+    <p>All game artwork, music, and sound effects are bundled inside the app. There is no developer-operated account, login, leaderboard server, or cloud save server, and the app does not upload game saves to the developer. There is no Firebase Analytics, Crashlytics, Google Play Games, Apple Game Center, or third-party analytics/crash SDK.</p>
+    <p>Android OS backup (<code>android:allowBackup="true"</code>) and iOS iCloud/device backup follow your device and OS settings, which may copy local app data during OS backups or device transfers. This is controlled by Android/Apple and your device settings, not by a developer server.</p>
 
     <h2 id="s3">3. Information not collected directly &amp; permissions</h2>
     <p>The app does not require registration or entry of a name, email address, phone number, government ID, date of birth, or age. It does not request camera, microphone, location, or contacts permissions.</p>
-    <p>Permissions declared by the app are <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>com.google.android.gms.permission.AD_ID</code>. Included Google libraries may add standard runtime permissions such as <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, and <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. Privacy Sandbox AdServices permissions (<code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and <code>ACCESS_ADSERVICES_TOPICS</code>) are explicitly removed from the manifest.</p>
+    <ul>
+      <li><strong>Android permissions</strong>: The app declares <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>com.google.android.gms.permission.AD_ID</code>. Included Google libraries may add standard runtime permissions such as <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, and <code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code>. Privacy Sandbox AdServices permissions (<code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>, and <code>ACCESS_ADSERVICES_TOPICS</code>) are explicitly removed from the manifest.</li>
+      <li><strong>iOS / iPadOS permissions &amp; attribution</strong>: The app requests Apple’s <strong>App Tracking Transparency (ATT, <code>NSUserTrackingUsageDescription</code>)</strong> permission only if you explicitly choose to watch an optional rewarded ad and UMP permits ad requests (never on cold launch). Declining or restricting ATT still allows normal gameplay and rewarded ads; whenever ATT is not authorized, the app sets <code>publisherPrivacyPersonalizationState = .disabled</code> before SDK initialization and before every ad load. The app also declares Google’s 50 official <code>SKAdNetworkItems</code> identifiers in <code>Info.plist</code> for privacy-preserving attribution.</li>
+    </ul>
 
     <h2 id="s4">4. Google advertising and consent SDKs</h2>
-    <p>This build includes the Google Mobile Ads SDK (<code>play-services-ads</code> 25.5.0) and Google User Messaging Platform SDK (<code>user-messaging-platform</code> 4.0.0). No ad mediation SDK, Firebase Analytics, Crashlytics, or Play Games SDK is included. Automatic initialization via <code>MobileAdsInitProvider</code> is disabled and app-measurement initialization is delayed (<code>DELAY_APP_MEASUREMENT_INIT=true</code>) until Mobile Ads is manually initialized after UMP consent checks.</p>
-    <p>When ads are enabled and requested, Google may collect or process information such as the Android Advertising ID (subject to your device settings), IP address (which may be used to estimate approximate location), device and app information, ad interaction events, and SDK diagnostic/performance data. You can reset or delete your advertising ID in Android Settings. See Google’s disclosures linked at the end of this policy.</p>
+    <ul>
+      <li><strong>Android</strong>: Includes Google Mobile Ads SDK (<code>play-services-ads</code> 25.5.0) and Google User Messaging Platform SDK (<code>user-messaging-platform</code> 4.0.0). Automatic initialization via <code>MobileAdsInitProvider</code> is disabled and app-measurement initialization is delayed (<code>DELAY_APP_MEASUREMENT_INIT=true</code>) until Mobile Ads is manually initialized after UMP consent checks. Full-screen ad components run in a dedicated <code>:ads</code> process to maintain gameplay stability.</li>
+      <li><strong>iOS / iPadOS</strong>: Includes Google Mobile Ads SDK for iOS (<code>13.13.0</code>) and Google User Messaging Platform SDK for iOS (<code>3.1.0</code>). App-measurement initialization is delayed (<code>GADDelayAppMeasurementInit=true</code>), and the app binary does not eagerly link the ad SDK, keeping cold starts network-free. <code>ArcherAds.framework</code> is loaded dynamically only when you first tap an optional rewarded ad or “Ad Privacy Settings.”</li>
+    </ul>
+    <p>Neither platform includes ad mediation SDKs, Firebase Analytics, Crashlytics, Play Games, or Game Center.</p>
+    <p>When ads or UMP are active and requested, Google may collect or process information such as your device Advertising ID (Android AAID subject to device settings, or iOS IDFA only when ATT is authorized), IP address (which may be used to estimate coarse/approximate location), device and app information, ad and product interaction events, SDK performance/crash/diagnostic data, and UMP consent state. See Google’s official disclosures linked at the end of this policy.</p>
     <p>Archer Duel uses <strong>optional full-screen rewarded ads only</strong> (no banner ads and no interstitial ads). A rewarded ad is loaded and displayed only when you explicitly choose to watch one:</p>
     <ul>
       <li><strong>Battle Shop Gold Pouch</strong>: 500 gold, up to 3 times per run</li>
       <li><strong>Battle Shop Healing Potion</strong>: 1 healing potion (available after purchasing 3 paid potions), up to 2 times per run</li>
       <li><strong>Defeat Screen Revive</strong>: continue the current battle at 50% max HP with 1.5 seconds of protection, once per run</li>
     </ul>
-    <p>Rewards are granted only after Google’s SDK confirms reward completion and the full-screen ad is closed. Pre-release testing builds may serve Google test ads; production builds serve ads via the operator’s Google AdMob ad units. Full-screen ad components run in a dedicated <code>:ads</code> process to maintain gameplay stability.</p>
+    <p>Rewards are granted only after Google’s SDK confirms reward completion and the full-screen ad is closed. Pre-release testing builds (Google Play testing tracks and TestFlight) may serve Google test ads; production builds serve ads via the operator’s live Google AdMob ad units.</p>
 
     <h2 id="s5">5. Advertising and privacy choices</h2>
-    <p>At startup, the app performs a UMP consent information update check without forcing a consent dialog before you begin playing. When Google UMP determines that a consent message is required (such as in the EEA, UK, or applicable US states), the consent form is shown before requesting ads. Only when UMP reports that ads may be requested does the app initialize Google Mobile Ads (with maximum ad content rating T) and request rewarded ads.</p>
-    <p>If you decline personalized ads where UMP presents a choice, Google may serve non-personalized or limited ads according to your selection. If consent cannot be verified (for example, offline or network error) or no ad is available, gameplay continues normally without ads. Changing a consent choice does not automatically delete data already held by Google.</p>
+    <p>On Android, the app checks UMP consent status at startup without blocking gameplay; on iOS/iPadOS, UMP consent status is checked only when you first select a rewarded ad or open “Ad Privacy Settings.” When Google UMP determines that a consent message is required (such as in the EEA, UK, Switzerland, or applicable US states), the consent form is shown before requesting ads. Only when UMP permits ad requests does the app initialize Google Mobile Ads (with maximum ad content rating T) and request rewarded ads.</p>
+    <ul>
+      <li><strong>In-app consent choices</strong>: Where UMP requires privacy options, you can review or update your consent anytime from Title Screen Settings → <strong>Ad Privacy Settings</strong>. (On iOS, opening this option never prompts for ATT or loads ads.)</li>
+      <li><strong>Device OS controls</strong>: On Android, you can reset or delete your Advertising ID in Android Settings. On iOS/iPadOS, you can enable or disable tracking anytime in <strong>Settings → Privacy &amp; Security → Tracking</strong>.</li>
+    </ul>
+    <p>If you decline personalized ads through UMP or decline ATT on iOS, Google may serve non-personalized or limited ads according to your selection. If consent cannot be verified (for example, offline or network error) or no ad is available, gameplay continues normally without ads. Changing a consent or tracking choice does not automatically delete data already held by Google.</p>
     <p>Support requests involving personal information about a user under 14 should be sent through a parent or legal guardian. Please avoid sending unnecessary personal details.</p>
 
     <h2 id="s6">6. External processing parties and advertising partners</h2>
@@ -110,20 +122,24 @@
     </ul>
 
     <h2 id="s7">7. International data processing</h2>
-    <p>Google operates servers worldwide, so Google Mobile Ads and UMP communications (as well as Android OS backup if enabled on your device) may involve processing outside South Korea.</p>
+    <p>Google operates servers worldwide, so Google Mobile Ads and UMP communications (as well as Android or iOS OS backup if enabled on your device) may involve processing outside South Korea.</p>
     <table>
       <tr><th>Recipient (contact)</th><td>Google LLC (<a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener noreferrer">Google privacy contact form</a>)</td></tr>
       <tr><th>Countries</th><td>United States and other countries where Google operates data centers</td></tr>
-      <tr><th>Items</th><td>Android Advertising ID (when permitted by device settings), device/app/network signals processed by Google Mobile Ads SDK and its included measurement libraries for ad delivery and fraud prevention, and UMP consent state</td></tr>
+      <tr><th>Items</th><td>Advertising ID when permitted (Android AAID or iOS IDFA if ATT is authorized), approximate/coarse location (IP-based), device/app/ad interaction/performance/diagnostic signals processed by Google Mobile Ads SDK (Android 25.5.0 / iOS 13.13.0) for ad delivery, measurement, and fraud prevention, and UMP SDK (Android 4.0.0 / iOS 3.1.0) consent state</td></tr>
       <tr><th>Purposes</th><td>Rewarded ad delivery, ad measurement/fraud prevention, and UMP consent management</td></tr>
-      <tr><th>Timing and method</th><td>UMP consent check and, when allowed by UMP and requested by the user, network transmission by Google Mobile Ads SDK and UMP</td></tr>
+      <tr><th>Timing and method</th><td>On Android, during UMP consent check and rewarded ad selection; on iOS/iPadOS, only when you choose a rewarded ad or “Ad Privacy Settings” and UMP permits network requests</td></tr>
       <tr><th>Retention</th><td>Governed by Google’s retention policies (<a href="https://policies.google.com/technologies/retention?hl=en" target="_blank" rel="noopener noreferrer">Google retention information</a>)</td></tr>
-      <tr><th>How to refuse and effect</th><td>Rewarded ads are entirely optional; you can play the game without watching ads. Where UMP applies, you may decline consent (Google may serve non-personalized or limited ads per your choice). You can also reset or delete the Advertising ID in Android Settings.</td></tr>
+      <tr><th>How to refuse and effect</th><td>Rewarded ads are entirely optional; you can play the game offline or online without watching ads. Where UMP applies, you may decline or change consent via Ad Privacy Settings. You can also reset/delete the Advertising ID in Android Settings or turn off tracking in iOS Settings → Privacy &amp; Security → Tracking (non-personalized or limited ads may be served).</td></tr>
     </table>
 
     <h2 id="s8">8. Retention and deletion</h2>
-    <p>On-device game saves remain on your device until you clear app data or uninstall the app through Android Settings. Clearing app data or uninstalling removes local progress, relics, and skins. OS backup copies or data held by Google are governed by their respective settings and retention policies.</p>
-    <p>Support emails and attachments received by the operator are deleted within 90 days after inquiry resolution, unless retention is required by law.</p>
+    <p>On-device game saves remain on your device until you clear app data or uninstall the app:</p>
+    <ul>
+      <li><strong>Android</strong>: Clear app data or uninstall the app in Android Settings to remove local progress, relics, and skins.</li>
+      <li><strong>iOS / iPadOS</strong>: Delete the app from the Home Screen or <strong>Settings → General → iPhone/iPad Storage</strong> to remove local WKWebView saves and the <code>privacy-options-required</code> marker file.</li>
+    </ul>
+    <p>OS backup copies (Android Backup / iOS iCloud Backup) or data held by Google are governed by their respective settings and retention policies. Support emails and attachments received by the operator are deleted within 90 days after inquiry resolution, unless retention is required by law.</p>
 
     <h2 id="s9">9. Rights and safeguards</h2>
     <p>You or a legally authorized guardian may contact <a href="mailto:sleeplesshan@muse.ai">sleeplesshan@muse.ai</a> to request access, correction, deletion, or suspension of support records held by the developer. Because the developer does not run a remote game-save server, on-device saves are managed directly on your device, and Google-held SDK data follows Google’s account and privacy controls.</p>
@@ -140,16 +156,19 @@
 
     <h2 id="s12">Official technical and service resources</h2>
     <ul>
-      <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK Play Data Safety disclosure</a></li>
-      <li><a href="https://developers.google.com/admob/android/targeting" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK targeting documentation</a></li>
-      <li><a href="https://developers.google.com/admob/android/privacy" target="_blank" rel="noopener noreferrer">Google UMP privacy choices</a></li>
+      <li><a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK Play Data Safety disclosure (Android)</a></li>
+      <li><a href="https://developers.google.com/admob/android/targeting" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK targeting documentation (Android)</a></li>
+      <li><a href="https://developers.google.com/admob/android/privacy" target="_blank" rel="noopener noreferrer">Google UMP privacy choices (Android)</a></li>
+      <li><a href="https://developers.google.com/admob/ios/privacy/data-disclosure" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK App Store data disclosure (iOS)</a></li>
+      <li><a href="https://developers.google.com/admob/ios/targeting" target="_blank" rel="noopener noreferrer">Google Mobile Ads SDK targeting documentation (iOS)</a></li>
+      <li><a href="https://developers.google.com/admob/ios/privacy" target="_blank" rel="noopener noreferrer">Google UMP privacy choices (iOS)</a></li>
     </ul>
   </article>
 </main>
 
 <footer>
   <div class="wrap footer">
-    <p>© 2026 Hanmin Kim · Archer Duel<br><a href="mailto:sleeplesshan@muse.ai">sleeplesshan@muse.ai</a></p>
+    <p>© 2026–2027 Hanmin Kim · Archer Duel<br><a href="mailto:sleeplesshan@muse.ai">sleeplesshan@muse.ai</a></p>
     <a href="../../#privacy-en">Website and inquiry privacy notice</a>
   </div>
 </footer>

@@ -5,7 +5,7 @@
   var LANGS = ["ko", "en", "ja"];
   var TEXT = {
     ko: {
-      title: "아처 듀얼 Android | 지원",
+      title: "아처 듀얼 | 지원",
       nav: "본문 탐색",
       alts: {
         title: "아처 듀얼 타이틀 화면과 언어·음량 설정",
@@ -15,7 +15,7 @@
       }
     },
     en: {
-      title: "Archer Duel Android | Support",
+      title: "Archer Duel | Support",
       nav: "On this page",
       alts: {
         title: "Archer Duel title screen with language and sound settings",
@@ -25,7 +25,7 @@
       }
     },
     ja: {
-      title: "アーチャーデュエル Android | サポート",
+      title: "アーチャーデュエル | サポート",
       nav: "ページ内ナビゲーション",
       alts: {
         title: "アーチャーデュエルのタイトル画面と言語・音量設定",
