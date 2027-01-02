@@ -277,12 +277,43 @@ code {
   line-height: 1.45;
 }
 
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin: 0.35rem 0 1.15rem;
+}
 .email {
   display: inline-block;
-  margin: 0.25rem 0 1rem;
+  margin: 0;
   font-size: 1.2rem;
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+.copy-btn {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid #6b7285;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.copy-status {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.sr-copy {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
 }
 
 details { margin-top: 0.5rem; }
